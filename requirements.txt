@@ -1,7 +1,7 @@
-llama-index
-llama-parse
-python-dotenv
-llama-index-embeddings-huggingface
-llama-index-llms-groq
-streamlit
-sentence-transformers
+llama-index==0.14.26
+llama-parse==0.6.94
+python-dotenv==1.2.4
+llama-index-embeddings-huggingface==0.9.0
+llama-index-llms-groq==0.7.0
+streamlit==1.68.0
+sentence-transformers==6.3.0
