@@ -11,8 +11,8 @@ def ingest_data():
     # 1. Setup Free Embedding Model (Runs on your CPU)
     Settings.embed_model = HuggingFaceEmbedding(model_name="BAAI/bge-small-en-v1.5")
     
-    # 2. Setup Free LLM (Groq - Llama 3)
-    Settings.llm = Groq(model="llama-3.3-70b-versatile", api_key=os.getenv("GROQ_API_KEY"))
+    # 2. Setup Free LLM (Groq)
+    Settings.llm = Groq(model=os.getenv("GROQ_MODEL", "openai/gpt-oss-120b"), api_key=os.getenv("GROQ_API_KEY"))
 
     # 3. Initialize Parser
     parser = LlamaParse(result_type="markdown", verbose=True)

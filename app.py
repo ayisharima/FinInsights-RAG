@@ -8,6 +8,16 @@ from llama_index.llms.groq import Groq
 # 1. Page Configuration
 st.set_page_config(page_title="FinInsights RAG", layout="wide")
 st.title("📊 FinInsights: Intelligent Financial Analysis")
+st.caption(
+    "Indexed reports: **Apple** Q4 FY2024 earnings call · **NVIDIA** Q3 FY2025 earnings call · "
+    "**Tata Motors** Integrated Annual Report 2023-24 · **Infosys** ESG Report 2024-25"
+)
+st.markdown(
+    "**Try asking:**\n"
+    "- How much revenue did NVIDIA's Data Center business bring in during Q3 fiscal 2025, and what drove the growth?\n"
+    "- What was Tata Motors' consolidated revenue in FY24?\n"
+    "- What are Infosys's main environmental targets in its 2024-25 ESG report?"
+)
 st.markdown("---")
 
 load_dotenv()
@@ -16,7 +26,7 @@ load_dotenv()
 @st.cache_resource
 def load_rag_engine():
     Settings.embed_model = HuggingFaceEmbedding(model_name="BAAI/bge-small-en-v1.5")
-    Settings.llm = Groq(model="llama-3.3-70b-versatile", api_key=os.getenv("GROQ_API_KEY"))
+    Settings.llm = Groq(model=os.getenv("GROQ_MODEL", "openai/gpt-oss-120b"), api_key=os.getenv("GROQ_API_KEY"))
     
     storage_context = StorageContext.from_defaults(persist_dir="./storage")
     index = load_index_from_storage(storage_context)
