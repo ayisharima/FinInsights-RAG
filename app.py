@@ -22,12 +22,29 @@ st.markdown("---")
 
 load_dotenv()
 
+def get_setting(name, default=None):
+    """Read a setting from st.secrets (Streamlit Cloud), else from the environment / .env."""
+    try:
+        if name in st.secrets:
+            return st.secrets[name]
+    except FileNotFoundError:  # no secrets.toml, e.g. when running locally
+        pass
+    return os.getenv(name, default)
+
+groq_api_key = get_setting("GROQ_API_KEY")
+if not groq_api_key:
+    st.error(
+        "GROQ_API_KEY is not set. Add it to Streamlit secrets (on Streamlit Cloud) "
+        "or to a .env file in the project folder (locally)."
+    )
+    st.stop()
+
 # 2. Setup Models (Same as your query.py)
 @st.cache_resource
 def load_rag_engine():
     Settings.embed_model = HuggingFaceEmbedding(model_name="BAAI/bge-small-en-v1.5")
-    Settings.llm = Groq(model=os.getenv("GROQ_MODEL", "openai/gpt-oss-120b"), api_key=os.getenv("GROQ_API_KEY"))
-    
+    Settings.llm = Groq(model=get_setting("GROQ_MODEL", "openai/gpt-oss-120b"), api_key=groq_api_key)
+
     storage_context = StorageContext.from_defaults(persist_dir="./storage")
     index = load_index_from_storage(storage_context)
     return index.as_query_engine(similarity_top_k=3)
